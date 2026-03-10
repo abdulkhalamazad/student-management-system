@@ -175,6 +175,7 @@ void Application::add_student(StudentManager& manager) const noexcept
 	char name[50];
 	std::uint16_t classroom;
 	std::uint8_t age; 
+	std::uint16_t temp_age; 
 	char grade[3];
 	std::cout<<"Inorder to add a student, you need to provide the below mentioned details of the student"<<std::endl;
 	std::cout<<"Please enter your student's id"<<std::endl;
@@ -195,12 +196,13 @@ void Application::add_student(StudentManager& manager) const noexcept
                 return;
         }
 	std::cout<<"Please enter your student's age"<<std::endl;
-	if(!(std::cin>>age))
+	if(!(std::cin>>temp_age))
        {
                 std::cin.clear();
                 std::cin.ignore(limit,'\n');
                 return;
         }
+        age = static_cast<std::uint8_t>(temp_age);
 	std::cout<<"Please enter your student's grade"<<std::endl;
         std::cin.ignore(limit,'\n');
         std::cin.getline(grade,3);
